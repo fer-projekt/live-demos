@@ -1,0 +1,186 @@
+/* Usklađivanje s wireframeom: grotesk font, plava rgb(224,2,77), zaglavlje i hero s asistentom. */
+
+
+
+:root{--teal:#e0024d;--brand:#e0024d;--brand-dark:#b8023f;--brand-soft:#fde8ef;--sky:#fdf1f5}
+body,button,input,select,textarea{font-family:Jost,Arial,sans-serif}
+.hero-copy h2 em,.hospital-brand b{font-family:Jost,Arial,sans-serif}
+.button.primary{background:var(--brand)}
+.button.primary:hover:not(:disabled){background:var(--brand-dark)}
+
+/* Gornja traka */
+.site-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 32px;background:#f2f4f6;border-bottom:1px solid #e3e8eb;font-size:11px;color:#1f2328}
+.site-topbar>div{display:flex;align-items:center;gap:18px}
+.site-topbar a,.site-topbar button{display:inline-flex;align-items:center;gap:5px;color:#1f2328;font-size:11px}
+.site-topbar a:hover,.site-topbar button:hover{color:var(--brand)}
+.site-topbar svg{width:12px;height:12px}
+.site-topbar .topbar-strong{font-weight:700}
+.topbar-lang{color:#4a5258}.topbar-lang b{color:#1f2328}
+
+/* Zaglavlje */
+.site-header{height:64px;padding:0 32px;gap:20px;border-bottom:1px solid #e3e8eb}
+.site-header .hospital-logo{height:36px;width:auto}
+.site-header nav{gap:18px;font-size:12px;font-weight:600;color:#1f2328;align-items:center;flex-wrap:nowrap}
+.site-header nav button{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.site-header nav button svg{width:12px;height:12px}
+.site-header nav button:hover{color:var(--brand)}
+.site-header nav .skin-pill{border:1.5px solid #1f2328;border-radius:999px;padding:4px 11px}
+.site-header nav .skin-pill:hover{border-color:var(--brand)}
+.site-header>div:last-child{gap:10px}
+.site-header .button.small{padding:9px 14px;font-size:11px;font-weight:700}
+
+/* Hero: lijevo pitanje, desno slika ili razgovor */
+.website-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px;align-items:stretch;height:max(420px,calc(100vh - 366px));min-height:0;padding:22px 32px 24px;background:#fff;overflow:hidden}
+.website-hero .hero-copy{position:relative;width:auto;max-width:none;padding:0;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+.website-hero .hero-copy .eyebrow{font-size:10px;letter-spacing:1.4px;color:#4a5258;font-weight:700}
+.website-hero .hero-copy h2{margin:0;font-size:clamp(24px,2.4vw,38px);line-height:1.08;letter-spacing:-.8px;font-weight:800;color:#1f2328;text-wrap:balance}
+.hero-ask{display:flex;flex-direction:column;gap:9px;padding:14px;border:2px solid var(--brand);border-radius:12px;background:#fff}
+.hero-ask label{font-size:13px;font-weight:700;color:#1f2328}
+.hero-ask-row{display:flex;align-items:center;gap:7px}
+.hero-ask-row input{flex:1 1 auto;min-width:0;height:42px;padding:0 13px;border:1px solid #8a9399;border-radius:9px;background:#f2f4f6;font-size:13px;color:#1f2328}
+.hero-ask-row input:focus{outline:2px solid var(--brand);outline-offset:1px;background:#fff}
+.hero-voice,.hero-send{flex:none;width:42px;height:42px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center}
+.hero-voice{border:1px solid #8a9399;background:#fff;color:#1f2328}
+.hero-voice:hover{border-color:var(--brand);color:var(--brand)}
+.hero-send{background:var(--brand);color:#fff}
+.hero-send:hover{background:var(--brand-dark)}
+.hero-voice svg,.hero-send svg{width:17px;height:17px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px}
+.hero-chips button{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 11px;border:1px solid #8a9399;border-radius:999px;background:#fff;font-size:11px;color:#1f2328}
+.hero-chips button:hover{border-color:var(--brand);color:var(--brand)}
+.hero-chips svg{width:12px;height:12px}
+.hero-ask-note{display:flex;align-items:center;gap:6px;font-size:10px;color:#4a5258}
+.hero-ask-note svg{width:12px;height:12px;color:var(--brand)}
+.website-hero .hero-buttons{margin:0;gap:16px}
+.website-hero .hero-buttons .button{font-size:12px;padding:11px 18px;font-weight:700}
+.hero-call{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#1f2328}
+.hero-call svg{width:14px;height:14px}
+
+.hero-side{position:relative;min-height:0;display:flex;height:100%}
+.website-hero .hero-image{position:relative;inset:auto;width:100%;height:auto;min-height:300px;border-radius:14px;overflow:hidden}
+.website-hero .hero-image:after{display:none}
+.website-hero .hero-image>img{position:absolute;inset:0;opacity:1;object-position:60% center}
+
+/* Razgovor i glas su dio heroa, cijeli vidljivi bez skrolanja stranice */
+.website-hero .widget,.hero-voice-panel{position:relative;inset:auto;right:auto;top:auto;bottom:auto;width:100%;height:100%;min-height:0;border:1px solid #e3e8eb;border-radius:14px;box-shadow:0 10px 30px #1f232814;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.website-hero .widget>header{background:var(--brand);padding:12px 14px}
+.website-hero .widget>header small{color:#fadbe6}
+.website-hero .widget>header .bot-mark{color:#fff;background:#ffffff26}
+.website-hero .widget>header .icon-button{color:#fff}
+.website-hero .widget .chat-log{flex:1 1 auto;min-height:0;overflow:auto}
+.website-hero .widget-context button{color:var(--brand)}
+.chat-message.user p{background:var(--brand)}
+
+.hero-voice-panel>header{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#1f2328;color:#fff}
+.hero-voice-panel>header>div:nth-child(2){flex:1;min-width:0}
+.hero-voice-panel>header b{display:block;font-size:13px}
+.hero-voice-panel>header small{font-size:10px;color:#c9d1d6}
+.voice-orb.mini{width:40px;height:40px;margin:0;flex:none}
+.voice-orb.mini span svg{width:18px;height:18px}
+.hero-voice-panel .voice-pause{width:32px;height:32px}
+.hero-voice-lines{flex:1 1 auto;min-height:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.hero-voice-result{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid #e3e8eb;background:var(--brand-soft);font-size:11px}
+.hero-voice-result .link-button{color:var(--brand);font-weight:700}
+
+@media (max-width:1100px){
+ .site-header nav{gap:12px;font-size:11px}
+ .site-topbar>div:first-child a:not(.topbar-strong){display:none}
+}
+@media (max-width:860px){
+ .website-hero{grid-template-columns:minmax(0,1fr)}
+ .site-header nav{display:none}
+}
+
+/* Razgovor se odvija lijevo, na mjestu polja za upit; desno ostaje slika */
+.website-hero.with-widget .hero-copy,.website-hero.with-voice .hero-copy{justify-content:flex-start}
+.website-hero.with-widget .hero-copy h2,.website-hero.with-voice .hero-copy h2{font-size:clamp(20px,1.8vw,28px)}
+.website-hero .hero-copy>.widget,.website-hero .hero-copy>.hero-voice-panel{flex:1 1 auto;height:auto;min-height:0;border:2px solid var(--brand);box-shadow:none;border-radius:12px}
+.website-hero .hero-copy>.hero-voice-panel{border-color:#1f2328}
+.website-hero .hero-side .hero-image{height:100%}
+
+/* Znanje i interni asistent */
+.answer-trust{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:10px;color:#1c7a4f}
+.answer-trust svg{width:12px;height:12px}
+.answer-trust.warn{color:#9a5b00}
+.answer-trust button{margin-left:auto;font-size:10px;font-weight:700;color:var(--brand)}
+.source-usage{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.source-usage>span,.source-facts span{font-size:10px;color:#728999}
+.source-usage>div{display:flex;flex-wrap:wrap;gap:5px}
+.source-usage em{font-style:normal;font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:#9e0237}
+.source-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 14px;padding:10px 0;border-top:1px solid #e9eff3;border-bottom:1px solid #e9eff3}
+.source-facts div{display:flex;flex-direction:column;gap:3px}
+.source-facts b{font-size:11px}
+.internal-message.user>p{background:var(--brand);border-color:var(--brand)}
+
+/* Bez serifnog fonta: naglasci u glavnom fontu */
+.cover h1 em,.summary-screen>h2>em,.hero-copy h2 em{font-style:normal;font-weight:inherit;letter-spacing:inherit}
+.internal-message .use-answer{margin-top:8px;width:100%;border:1px solid #f6cddb;border-radius:6px;background:var(--brand-soft);color:#9e0237;font-weight:700}
+/* Tekst u plavim mjehurićima uvijek bijel (web, pogled posjetitelja, CMS) */
+.chat-message.user p,.chat-message.user>p,.patient-preview .chat-message.user p,.cms-messages .chat-message.user p{background:var(--brand);color:#fff}
+.internal-message.user>p{color:#fff}
+
+/* Izvori dolaska */
+.sources-panel{margin-bottom:0}
+.source-rows{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.source-rows>div{display:grid;grid-template-columns:18px minmax(0,1fr) 24px 88px;grid-template-rows:auto 6px;column-gap:8px;row-gap:5px;align-items:center;font-size:11px}
+.source-rows>div>i{color:var(--brand)}
+.source-rows svg{width:14px;height:14px}
+.source-rows b{text-align:right}
+.source-rows small{font-size:10px;color:#1c7a4f;text-align:right}
+.source-rows em{grid-column:2/5;height:6px;background:#eef2f5;border-radius:3px;overflow:hidden}
+.source-rows em strong{display:block;height:100%;background:var(--brand);border-radius:3px}
+.source-note{margin-top:12px;font-size:10px;color:#728999}
+.source-badge{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 7px;border-radius:999px;background:var(--brand-soft);color:#9e0237;font-style:normal;font-size:10px;font-weight:600;width:max-content}
+.source-badge svg{width:10px;height:10px}
+.source-strong{display:inline-flex;align-items:center;gap:5px;color:#9e0237}
+.source-strong svg{width:12px;height:12px}
+/* Videntis: logo je gotovo kvadratnog omjera (500×288) */
+.hospital-logo{width:auto!important;object-fit:contain}
+.site-header .hospital-logo{height:52px;width:auto;max-width:none;margin:4px 0}
+.cms-nav .hospital-brand{display:flex;justify-content:center}
+.cms-nav .hospital-logo{height:64px;width:auto!important;max-width:100%}
+.presentation-client img{width:auto!important;height:34px;max-height:34px}
+@media(max-width:1200px){.site-header .hospital-logo{height:50px}}
+@media(max-width:520px){.site-header .hospital-logo{height:42px}.presentation-client img{height:28px}}
+.cover h1 em{color:#e0024d}
+.presentation-client img{height:40px!important;max-height:40px!important}
+.project-brand .presentation-client{padding:3px 10px}
+
+/* Ručno vođenje prezentacije: bez automatskog prolaska, svaka akcija na klik */
+.beat-focus{outline:2px solid var(--brand)!important;outline-offset:3px;animation:beatPulse 1.8s ease-in-out infinite}
+@keyframes beatPulse{0%,100%{box-shadow:0 0 0 0 #e0024d00}50%{box-shadow:0 0 0 7px #e0024d1f}}
+.dock-next{gap:16px}
+.dock-next-copy{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;min-width:0}
+.dock-next-copy>small{font-size:9px;letter-spacing:1.1px;font-weight:500;opacity:.78}
+.dock-next:not(.is-action){background:#203145}
+.dock-next:not(.is-action):hover:not(:disabled){background:#15212f;box-shadow:0 4px 12px #2031451f}
+.beat-dots{display:flex;gap:5px;align-items:center;padding:0 2px}
+.beat-dots i{width:7px;height:7px;border-radius:50%;background:#dbe5eb;transition:background .2s}
+.beat-dots i.done{background:#59af91}
+.beat-dots i.next{background:var(--brand)}
+.blackout{position:fixed;inset:0;background:#000;z-index:9999;cursor:none}
+@media(prefers-reduced-motion:reduce){.beat-focus{animation:none}}
+
+/* Hero kao na videntis.eu: naslov, lokacija i kolaž fotografija, uz novi AI upit */
+.website-hero .hero-copy{gap:16px}
+.website-hero .hero-copy h2{font-size:clamp(26px,2.5vw,42px);line-height:1.17;letter-spacing:-.3px;font-weight:500;color:#2b2b2b}
+.hero-intro b{display:block;font-size:14px;font-weight:600;color:#2b2b2b;margin-bottom:8px}
+.hero-intro p{font-size:13px;line-height:1.75;color:#3d4247;max-width:520px}
+.website-hero .hero-side{align-items:center;justify-content:center}
+.website-hero .hero-side .hero-image{border-radius:0;overflow:visible;min-height:0;height:100%;width:100%}
+.website-hero .hero-image>img{object-fit:contain;object-position:center}
+@media(max-height:820px){.website-hero .hero-copy{gap:12px}.hero-intro p{font-size:12px;line-height:1.6}.website-hero .hero-ask-note{display:none}}
+
+/* Glasovni agent samo u adminu: napomena i ogledni zapis poziva, bez simulacije */
+.voice-note{padding:20px 22px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.voice-note-icon{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.voice-note-icon svg{width:22px;height:22px}
+.voice-note .eyebrow{font-size:10px;letter-spacing:1.2px}
+.voice-note h3{font-size:22px;font-weight:500;color:#203145;letter-spacing:-.4px;margin:0}
+.voice-note>p{font-size:13px;line-height:1.7;color:#4f6878;margin:0}
+.voice-note ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:9px}
+.voice-note li{display:flex;align-items:center;gap:10px;font-size:12px;color:#203145}
+.voice-note li i{width:26px;height:26px;border-radius:7px;background:#eef3f6;color:#5d88a4;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.voice-note li svg{width:14px;height:14px}
+.voice-note-disclaimer{display:flex;gap:8px;align-items:flex-start;font-size:11px;line-height:1.55;color:#6b8596;padding:10px 12px;background:#f5f8fa;border-radius:8px}
+.voice-note-disclaimer svg{width:14px;height:14px;flex-shrink:0;margin-top:1px}

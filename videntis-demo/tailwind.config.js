@@ -1,0 +1,1 @@
+module.exports = { content: ['./index.html', './assets/*.js'], theme: { extend: { colors: { ink: '#203145', muted: '#74858f', brand: '#e0024d' }, fontFamily: { sans: ['Jost', 'Arial', 'sans-serif'] } } }, plugins: [] };
