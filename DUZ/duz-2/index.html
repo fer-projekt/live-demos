@@ -109,7 +109,7 @@
           <a href="#zanimljivosti" class="py-1 hover:opacity-60 transition">Novosti</a>
           <a href="#pitanja" class="py-1 hover:opacity-60 transition">FAQ</a>
           <a href="#" class="py-1 hover:opacity-60 transition">Pravila ponašanja</a>
-          <a href="#lokaliteti" class="flex items-center shrink-0 h-[46px] px-5 2xl:px-7 rounded-full bg-white text-ink text-[15px] font-semibold uppercase tracking-[.08em] hover:bg-azure hover:text-white transition-colors">Kupi ulaznicu</a>
+          <a href="#radno-vrijeme" class="flex items-center shrink-0 h-[46px] px-5 2xl:px-7 rounded-full bg-white text-ink text-[15px] font-semibold uppercase tracking-[.08em] hover:bg-azure hover:text-white transition-colors">Radno vrijeme</a>
           <a href="#" class="flex items-center gap-1.5 py-1 hover:opacity-60 transition">
             EN
             <svg width="9" height="6" viewBox="0 0 9 6" fill="none" class="shrink-0"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
@@ -240,8 +240,8 @@
       <a href="#pitanja" class="flex items-center h-[52px] text-[17px] font-medium border-b border-white/10" x-on:click="m=false">FAQ</a>
       <a href="#" class="flex items-center h-[52px] text-[17px] font-medium border-b border-white/10" x-on:click="m=false">Pravila ponašanja</a>
       <a href="#" class="flex items-center h-[52px] text-[17px] font-medium border-b border-white/10" x-on:click="m=false">EN</a>
-      <a href="#lokaliteti" class="mt-4 flex items-center justify-between h-[56px] px-5 bg-gold text-ink text-[17px] font-semibold" x-on:click="m=false">
-        Kupi ulaznicu
+      <a href="#radno-vrijeme" class="mt-4 flex items-center justify-between h-[56px] px-5 bg-gold text-ink text-[17px] font-semibold" x-on:click="m=false">
+        Radno vrijeme
         <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M11 1l5 5-5 5M0 6h15" stroke="currentColor" stroke-width="1.8"/></svg>
       </a>
     </div>
@@ -266,8 +266,8 @@
       <h1 class="display font-normal uppercase text-white text-[clamp(38px,6.4vw,104px)] leading-[0.92] tracking-[-0.035em] max-w-[15ch]"><span class="hero-line">Istražite</span><span class="hero-line">&amp; doživite</span></h1>
       <p class="hero-sub mt-5 lg:mt-6 max-w-[440px] text-[16px] lg:text-[18px] font-semibold leading-[1.5] text-white/85">Očaravajuće povijesne lokalitete nekadašnje slavne Dubrovačke Republike.</p>
       <div class="hero-sub mt-8 lg:mt-10">
-        <a href="#lokaliteti" class="group flex items-center justify-between gap-4 w-full max-w-[340px] min-h-[64px] px-4 bg-white text-ink text-[19px] lg:text-[21px] font-semibold hover:bg-gold transition-colors duration-300">
-          Kupi ulaznicu
+        <a href="#radno-vrijeme" class="group flex items-center justify-between gap-4 w-full max-w-[340px] min-h-[64px] px-4 bg-white text-ink text-[19px] lg:text-[21px] font-semibold hover:bg-gold transition-colors duration-300">
+          Radno vrijeme
           <span class="grid place-items-center w-6 h-6 rounded-full bg-ink text-white shrink-0 group-hover:translate-x-1 transition-transform duration-300"><svg width="11" height="8" viewBox="0 0 14 10" fill="none"><path d="M8 1l4 4-4 4M0 5h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
       </div>
@@ -645,6 +645,44 @@
   </div>
 </section>
 
+
+<!-- ============ RADNO VRIJEME ============ -->
+<section id="radno-vrijeme" class="bg-ink text-white">
+  <div class="w-full max-w-full lg:max-w-[92vw] xl:max-w-site mx-auto px-6 lg:px-0 pt-24 lg:pt-40 pb-14 lg:pb-20"
+       x-data="{ sati: [
+         { h:'9.00 – 15.00',          d:'1. siječnja – 31. ožujka' },
+         { h:'8.00 – 18.30',          d:'1. travnja – 30. travnja' },
+         { h:'8.00 – 19.00',          d:'1. svibnja – 31. svibnja' },
+         { h:'8.00 – 19.30',          d:'1. lipnja – 5. kolovoza' },
+         { h:'8.00 – 19.00',          d:'6. kolovoza – 31. kolovoza' },
+         { h:'8.00 – 18.30',          d:'1. rujna – 14. rujna' },
+         { h:'8.00 – 18.00',          d:'15. rujna – 30. rujna' },
+         { h:'8.00 – 17.30',          d:'1. listopada – 14. listopada' },
+         { h:'8.00 – 17.00 (16.00)*', d:'15. listopada – 31. listopada' },
+         { h:'9.00 – 15.00',          d:'1. studenog – 31. prosinca' }
+       ] }">
+
+    <div class="reveal flex flex-wrap items-end justify-between gap-6 mb-10 lg:mb-12">
+      <h2 class="display text-[34px] lg:text-[48px] font-semibold">Radno vrijeme</h2>
+      <p class="text-[16px] lg:text-[17px] text-white/70 lg:w-[420px]">Mijenja se kroz godinu, prema sezoni i duljini dana.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-5 lg:grid-flow-col gap-x-8 xl:gap-x-16">
+      <template x-for="(s, si) in sati" x-bind:key="s.h + s.d">
+        <div class="reveal flex items-baseline justify-between gap-6 py-4 lg:py-5 border-b border-white/15"
+             x-bind:style="{ transitionDelay: (si % 5) * 90 + 'ms' }">
+          <span class="text-[19px] lg:text-[22px] font-semibold tabular-nums whitespace-nowrap" x-text="s.h"></span>
+          <span class="text-[15px] lg:text-[16px] text-white/70 text-right" x-text="s.d"></span>
+        </div>
+      </template>
+    </div>
+
+    <div class="mt-8 lg:mt-10 flex flex-col gap-2 text-[14px] lg:text-[15px] leading-[1.6] text-white/60 max-w-[760px]">
+      <p>* Smanjenje radnog vremena ovisi o datumu promjene računanja vremena s ljetnog na zimsko.</p>
+      <p>25. prosinca zatvoreno.</p>
+    </div>
+  </div>
+</section>
 
 
 <!-- ============ FOOTER ============ -->
