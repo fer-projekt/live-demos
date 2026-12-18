@@ -92,7 +92,6 @@
     .btn:active { transform: scale(.97); }
     .btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
     @media (prefers-reduced-motion: reduce) { .btn::before, .btn-chip { transition-duration: .01s; } .btn:hover .btn-chip, .btn:focus-visible .btn-chip, .btn:active { transform: none; } }
-    .eyebrow { @apply text-accent-text font-bold text-[13px] tracking-[.08em] uppercase; }
     .section-head { @apply text-center max-w-[680px] mx-auto mb-10 flex flex-col gap-3; }
   }
 </style>
@@ -265,7 +264,7 @@
   <!-- O nama -->
   <section id="o-nama" class="bg-navy">
     <div class="max-w-[var(--wrap)] mx-auto px-6 py-[72px] md:py-24">
-      <div class="rounded-[var(--r)] bg-white text-navy overflow-hidden grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div class="reveal rounded-[var(--r)] bg-white text-navy overflow-hidden grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" x-init="reveal($el)">
         <div class="relative p-4 sm:p-6 md:p-0 md:min-h-[560px]"><div class="max-md:mx-auto max-md:max-w-[520px] md:contents">
           <img src="images/doktor.webp" alt="Dr. Daniel Grubišić, dr. med. dent." class="block w-full h-auto max-md:rounded-[var(--r)] md:absolute md:inset-0 md:h-full md:object-cover"></div>
         </div>
@@ -286,13 +285,12 @@
   <!-- Galerija -->
   <section id="galerija" class="bg-white">
     <div class="max-w-[var(--wrap)] mx-auto px-6 py-[72px]">
-      <div class="section-head">
-        <span class="eyebrow">Galerija</span>
+      <div class="section-head reveal" x-init="reveal($el)">
         <h2>Naš tim i ordinacija</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <template x-for="g in gallery.slice(0, galleryLimit)" :key="g.src">
-          <button type="button" @click="openLb(gallery.indexOf(g), $event)" :aria-label="`Povećaj fotografiju: ${g.alt}`" class="group relative block w-full aspect-[4/3] rounded-[var(--r)] overflow-hidden cursor-zoom-in bg-tint">
+        <template x-for="(g, gi) in gallery.slice(0, galleryLimit)" :key="g.src">
+          <button type="button" :style="`--d: ${(gi % 3) * 0.1}s`" x-init="reveal($el)" @click="openLb(gallery.indexOf(g), $event)" :aria-label="`Povećaj fotografiju: ${g.alt}`" class="reveal group relative block w-full aspect-[4/3] rounded-[var(--r)] overflow-hidden cursor-zoom-in bg-tint">
             <img :src="g.src" :alt="g.alt" loading="lazy" class="w-full h-full object-cover block transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06] group-focus-visible:scale-[1.06]">
             <span class="absolute inset-0 bg-gradient-to-t from-navy/60 via-navy/0 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"></span>
             <span class="absolute right-3.5 bottom-3.5 grid place-items-center size-11 rounded-full bg-white text-navy opacity-0 translate-y-2 scale-90 transition-all duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100" aria-hidden="true">
@@ -310,22 +308,21 @@
   <!-- Svjedočanstva -->
   <section id="svjedocanstva" class="bg-tint">
     <div class="max-w-[var(--wrap)] mx-auto px-6 py-[72px]">
-      <div class="section-head">
-        <span class="eyebrow">Svjedočanstva</span>
+      <div class="section-head reveal" x-init="reveal($el)">
         <h2>Pacijenti o nama</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-4 md:auto-rows-fr gap-5">
-        <div class="rounded-[var(--r)] overflow-hidden md:col-span-2"><img src="images/galerija-tim-1.webp" alt="Tim Dental Centra Vrbani" class="w-full h-full object-cover block min-h-60"></div>
+        <div class="reveal rounded-[var(--r)] overflow-hidden md:col-span-2" x-init="reveal($el)"><img src="images/galerija-tim-1.webp" alt="Tim Dental Centra Vrbani" class="w-full h-full object-cover block min-h-60"></div>
 
         <template x-for="(t, i) in testimonials" :key="t.name">
-          <div class="@container bg-white rounded-[var(--r)] p-8 flex flex-col gap-3.5 shadow-[0_1px_2px_rgba(11,42,91,.04)] opacity-0 animate-testimonial-in motion-reduce:animate-none motion-reduce:opacity-100" :style="`animation-delay:${i * 0.15}s`">
+          <div class="@container bg-white rounded-[var(--r)] p-8 flex flex-col gap-3.5 shadow-[0_1px_2px_rgba(11,42,91,.04)] reveal" :style="`--d: ${(i % 2) * 0.12}s`" x-init="reveal($el)">
             <div class="text-accent text-[min(44px,19cqw)] leading-none tracking-[0.05em] whitespace-nowrap" aria-hidden="true">★★★★★</div>
             <p class="text-[18px] leading-[1.75] text-ink" x-text="`“${t.text}”`"></p>
             <span class="font-bold text-navy text-base" x-text="t.name"></span>
           </div>
         </template>
 
-        <div class="max-md:hidden rounded-[var(--r)] overflow-hidden"><img src="images/galerija-cekaonica-2.webp" alt="Čekaonica Dental Centra Vrbani" class="w-full h-full object-cover block min-h-60"></div>
+        <div class="reveal max-md:hidden rounded-[var(--r)] overflow-hidden" x-init="reveal($el)" style="--d:.2s"><img src="images/galerija-cekaonica-2.webp" alt="Čekaonica Dental Centra Vrbani" class="w-full h-full object-cover block min-h-60"></div>
       </div>
       <div class="text-center mt-10">
         <a href="#" class="btn on-light"><span>Prikaži sva iskustva</span><span class="btn-chip"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -336,8 +333,8 @@
   <!-- FAQ -->
   <section id="faq" class="bg-white">
     <div class="max-w-[var(--wrap)] mx-auto px-6 py-[72px] md:py-24">
-      <h2>Imate pitanje?</h2>
-      <div class="mt-10 md:mt-14 grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-6 md:gap-8 items-start">
+      <h2 class="reveal" x-init="reveal($el)">Imate pitanje?</h2>
+      <div class="reveal mt-10 md:mt-14 grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-6 md:gap-8 items-start" style="--d:.1s" x-init="reveal($el)">
         <div class="flex flex-col gap-2.5 md:gap-1">
           <template x-for="(f, i) in faq" :key="f.q">
             <div>
@@ -362,8 +359,7 @@
   <!-- Kontakt -->
   <section id="kontakt" class="bg-navy">
     <div class="max-w-[var(--wrap)] mx-auto px-6 pt-[72px] pb-14 flex flex-col md:flex-row gap-14 items-start">
-      <div class="min-w-0 w-full md:flex-[1_1_420px] flex flex-col gap-5">
-        <span class="text-[#BFD8F2] font-bold text-[13px] tracking-[.08em] uppercase">Kontakt</span>
+      <div class="reveal min-w-0 w-full md:flex-[1_1_420px] flex flex-col gap-5" x-init="reveal($el)">
         <h2 class="text-white">Dogovorite svoj termin</h2>
         <p class="text-[18px] md:text-[20px] leading-[1.7] text-[#CFE0F4] max-w-[46ch]">Za vrijeme radnog vremena nazovite nas telefonom, a izvan radnog vremena pošaljite upit e-mailom — javljamo se čim stignemo u ordinaciju.</p>
         <div class="flex flex-col gap-5 mt-2">
@@ -386,7 +382,7 @@
         </div>
         <a href="https://www.google.com/maps?q=45.789489,15.9133326" target="_blank" rel="noopener" class="btn w-fit"><span>Kako do nas</span><span class="btn-chip"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
-      <div class="min-w-0 w-full md:flex-[1_1_480px]">
+      <div class="reveal min-w-0 w-full md:flex-[1_1_480px]" style="--d:.15s" x-init="reveal($el)">
         <div class="rounded-[var(--r)] bg-white p-6 md:p-10" x-data="{ sent: false, bad: {}, f: { ime: '', tel: '', email: '', poruka: '', privola: false },
               send() {
                 this.bad = {};
@@ -436,7 +432,7 @@
       </div>
     </div>
     <div class="max-w-[var(--wrap)] mx-auto px-6 pb-[72px]">
-      <div class="relative h-[300px] md:h-[360px] rounded-[var(--r)] overflow-hidden bg-white/[.08]">
+      <div class="reveal relative h-[300px] md:h-[360px] rounded-[var(--r)] overflow-hidden bg-white/[.08]" x-init="reveal($el)">
         <iframe title="Karta: Palinovečka ul. 19 G-H, Zagreb" loading="lazy" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full border-0" src="https://www.openstreetmap.org/export/embed.html?bbox=15.9093%2C45.7875%2C15.9173%2C45.7915&amp;layer=mapnik&amp;marker=45.789489%2C15.9133326"></iframe>
       </div>
     </div>
